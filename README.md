@@ -1,59 +1,132 @@
-# InscripcionCursos
+# Inscripción a cursos de formación
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+## Descripción del proyecto
 
-## Development server
+Aplicación web desarrollada con Angular que permite gestionar inscripciones a cursos de formación mediante un formulario con validaciones.
 
-To start a local development server, run:
+El usuario puede introducir sus datos personales, seleccionar un curso y elegir la modalidad de formación (presencial u online). Una vez completada la inscripción, se muestra un resumen de los datos y se añade automáticamente al listado de inscripciones.
+
+## Tecnologías utilizadas
+
+- **Angular**: framework utilizado para desarrollar la aplicación.
+- **TypeScript**: lenguaje de programación.
+- **HTML5**: estructura de la aplicación.
+- **CSS3**: estilos personalizados.
+- **Bootstrap 5**: diseño y componentes visuales.
+- **Reactive Forms**: gestión y validación del formulario.
+
+## Funcionalidades principales
+
+- Formulario de inscripción con los siguientes campos:
+  - Nombre y apellidos.
+  - DNI.
+  - Correo electrónico.
+  - Teléfono.
+  - Fecha de nacimiento.
+  - Curso seleccionado.
+  - Modalidad de formación.
+  - Aceptación de las condiciones.
+
+- Validaciones:
+  - Campos obligatorios.
+  - Formato correcto del correo electrónico.
+  - Comprobación del DNI y su letra correspondiente.
+  - Teléfono de nueve dígitos.
+  - Edad superior a 16 años.
+  - Aceptación obligatoria de las condiciones.
+
+- Mensajes de error que aparecen cuando el usuario interactúa con los campos.
+- Botón de envío deshabilitado mientras el formulario no sea válido.
+- Ventana modal con el resumen de la inscripción.
+- Mensaje de confirmación al completar el registro.
+- Listado de inscripciones realizadas.
+- Posibilidad de eliminar inscripciones.
+- Diseño adaptable a dispositivos móviles, tablets y ordenadores.
+
+## Estructura del proyecto
+
+```text
+src/
+├── app/
+│   ├── components/
+│   │   ├── formulario/
+│   │   │   ├── formulario.ts
+│   │   │   ├── formulario.html
+│   │   │   └── formulario.css
+│   │   │
+│   │   └── listado/
+│   │       ├── listado.ts
+│   │       ├── listado.html
+│   │       └── listado.css
+│   │
+│   ├── services/
+│   │   └── inscripciones.ts
+│   │
+│   ├── app.ts
+│   ├── app.html
+│   └── app.css
+│
+├── index.html
+└── styles.css
+```
+
+## Instalación y ejecución
+
+### Requisitos previos
+
+Es necesario tener instalado:
+
+- Node.js.
+- npm.
+- Angular CLI.
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/Mar-0601/inscripcion-cursos.git
+```
+
+### 2. Acceder a la carpeta del proyecto
+
+```bash
+cd inscripcion-cursos
+```
+
+### 3. Instalar las dependencias
+
+```bash
+npm install
+```
+
+### 4. Ejecutar la aplicación
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 5. Abrir la aplicación
 
-## Code scaffolding
+Acceder desde el navegador a:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Arquitectura y organización
 
-```bash
-ng generate --help
-```
+La aplicación está organizada en componentes y servicios para separar responsabilidades y facilitar el mantenimiento del código.
 
-## Building
+- **App**: componente principal que contiene la estructura general de la aplicación.
+- **Formulario**: gestiona los datos introducidos por el usuario, las validaciones y el envío de inscripciones.
+- **Listado**: muestra las inscripciones realizadas y permite eliminarlas.
+- **Servicio Inscripciones**: centraliza el almacenamiento y la gestión de las inscripciones.
 
-To build the project run:
+Se utiliza Reactive Forms de Angular para controlar el estado del formulario y aplicar validaciones mediante `FormGroup`, `FormControl` y `Validators`. También se han desarrollado validadores personalizados para comprobar el DNI y la edad.
 
-```bash
-ng build
-```
+## Almacenamiento de datos
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Las inscripciones se almacenan en un servicio de Angular durante la ejecución de la aplicación. Los datos se mantienen en memoria y se pierden al recargar la página.
 
-## Running unit tests
+## Autoría
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Proyecto realizado como actividad práctica del ciclo formativo de Desarrollo de Aplicaciones Web (DAW).
