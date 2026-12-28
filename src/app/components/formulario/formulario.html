@@ -104,6 +104,36 @@
 
       </div>
 
+            <!-- Aceptación de condiciones -->
+      <div class="form-check mb-4">
+        <input
+          class="form-check-input"
+          type="checkbox"
+          id="condiciones"
+          formControlName="condiciones"
+          [class.is-invalid]="campoInvalido('condiciones')"
+        >
+
+        <label class="form-check-label" for="condiciones">
+          Acepto las condiciones de inscripción.
+        </label>
+
+        @if (campoInvalido('condiciones')) {
+          <div class="text-danger small">
+            Debes aceptar las condiciones.
+          </div>
+        }
+      </div>
+
+      <!-- Botón de envío -->
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="formulario.invalid"
+      >
+        Enviar inscripción
+      </button>
+
     <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
 
       <div class="row">
@@ -188,6 +218,51 @@
       </div>
 
     </form>
+
+        <!-- Modal de resumen -->
+    @if (mostrarModal && resumen) {
+      <div class="modal d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+              <h2 class="modal-title fs-5">¡Inscripción realizada!</h2>
+
+              <button
+                type="button"
+                class="btn-close btn-close-white"
+                aria-label="Cerrar"
+                (click)="mostrarModal = false"
+              ></button>
+            </div>
+
+            <div class="modal-body">
+              <h3 class="h6 mb-3">Resumen de tus datos:</h3>
+
+              <p><strong>Nombre:</strong> {{ resumen.nombre }} {{ resumen.apellidos }}</p>
+              <p><strong>DNI:</strong> {{ resumen.dni }}</p>
+              <p><strong>Correo:</strong> {{ resumen.email }}</p>
+              <p><strong>Teléfono:</strong> {{ resumen.telefono }}</p>
+              <p><strong>Fecha de nacimiento:</strong> {{ resumen.fechaNacimiento }}</p>
+              <p><strong>Curso:</strong> {{ resumen.curso }}</p>
+              <p><strong>Modalidad:</strong> {{ resumen.modalidad }}</p>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-success"
+                (click)="mostrarModal = false"
+              >
+                Cerrar
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    }
 
   </div>
 </div>
