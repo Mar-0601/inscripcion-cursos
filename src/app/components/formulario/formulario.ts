@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Inscripciones } from '../../services/inscripciones';
 import { AbstractControl, ValidationErrors } from '@angular/forms';import {
   FormGroup,
   FormControl,
@@ -64,6 +65,7 @@ function validarEdad(control: AbstractControl): ValidationErrors | null {
 })
 export class Formulario {
 
+  constructor(private inscripcionesService: Inscripciones) {}
   // Aquí construiremos el formulario y sus validaciones
   formulario = new FormGroup({
     nombre: new FormControl('', Validators.required),
@@ -119,10 +121,14 @@ export class Formulario {
       return;
     }
 
-    this.resumen = this.formulario.value;
-    this.mostrarModal = true;
+    // Guardamos la inscripción en el servicio
+this.inscripcionesService.agregarInscripcion(this.formulario.value);
 
-    alert('¡Inscripción realizada correctamente!');
+// Guardamos los datos para mostrar el resumen
+this.resumen = this.formulario.value;
+this.mostrarModal = true;
+
+alert('¡Inscripción realizada correctamente!');
   }
 
 }
