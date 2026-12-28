@@ -1,1 +1,193 @@
-<p>formulario works!</p>
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h2 class="h4 mb-0">Formulario de inscripción</h2>
+  </div>
+
+  <div class="card-body">
+
+          <div class="row">
+
+        <!-- Teléfono -->
+        <div class="col-md-6 mb-3">
+          <label for="telefono" class="form-label">Teléfono</label>
+          <input
+            type="tel"
+            id="telefono"
+            class="form-control"
+            formControlName="telefono"
+            placeholder="600123456"
+            [class.is-invalid]="campoInvalido('telefono')"
+            [class.is-valid]="formulario.get('telefono')?.valid && formulario.get('telefono')?.touched"
+          >
+
+          @if (campoInvalido('telefono')) {
+            <div class="invalid-feedback">
+              Introduce un teléfono de 9 cifras.
+            </div>
+          }
+        </div>
+
+        <!-- Fecha de nacimiento -->
+        <div class="col-md-6 mb-3">
+          <label for="fechaNacimiento" class="form-label">
+            Fecha de nacimiento
+          </label>
+          <input
+            type="date"
+            id="fechaNacimiento"
+            class="form-control"
+            formControlName="fechaNacimiento"
+            [class.is-invalid]="campoInvalido('fechaNacimiento')"
+            [class.is-valid]="formulario.get('fechaNacimiento')?.valid && formulario.get('fechaNacimiento')?.touched"
+          >
+
+          @if (campoInvalido('fechaNacimiento')) {
+            <div class="invalid-feedback">
+              Debes tener más de 16 años.
+            </div>
+          }
+        </div>
+
+      </div>
+
+            <!-- Curso -->
+      <div class="mb-3">
+        <label for="curso" class="form-label">Curso de formación</label>
+
+        <select
+          id="curso"
+          class="form-select"
+          formControlName="curso"
+          [class.is-invalid]="campoInvalido('curso')"
+          [class.is-valid]="formulario.get('curso')?.valid && formulario.get('curso')?.touched"
+        >
+          <option value="">Selecciona un curso</option>
+
+          @for (curso of cursos; track curso) {
+            <option [value]="curso">{{ curso }}</option>
+          }
+        </select>
+
+        @if (campoInvalido('curso')) {
+          <div class="invalid-feedback">
+            Debes seleccionar un curso.
+          </div>
+        }
+      </div>
+
+            <!-- Modalidad -->
+      <div class="mb-3">
+
+        <label class="form-label d-block">Modalidad del curso</label>
+
+        @for (modalidad of modalidades; track modalidad) {
+          <div class="form-check form-check-inline">
+            <input
+              class="form-check-input"
+              type="radio"
+              [id]="modalidad"
+              formControlName="modalidad"
+              [value]="modalidad"
+            >
+
+            <label class="form-check-label" [for]="modalidad">
+              {{ modalidad }}
+            </label>
+          </div>
+        }
+
+        @if (campoInvalido('modalidad')) {
+          <div class="text-danger small mt-1">
+            Debes seleccionar una modalidad.
+          </div>
+        }
+
+      </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
+
+      <div class="row">
+
+        <!-- Nombre -->
+        <div class="col-md-6 mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input
+            type="text"
+            id="nombre"
+            class="form-control"
+            formControlName="nombre"
+            [class.is-invalid]="campoInvalido('nombre')"
+            [class.is-valid]="formulario.get('nombre')?.valid && formulario.get('nombre')?.touched"
+          >
+
+          @if (campoInvalido('nombre')) {
+            <div class="invalid-feedback">
+              El nombre es obligatorio.
+            </div>
+          }
+        </div>
+
+        <!-- Apellidos -->
+        <div class="col-md-6 mb-3">
+          <label for="apellidos" class="form-label">Apellidos</label>
+          <input
+            type="text"
+            id="apellidos"
+            class="form-control"
+            formControlName="apellidos"
+            [class.is-invalid]="campoInvalido('apellidos')"
+            [class.is-valid]="formulario.get('apellidos')?.valid && formulario.get('apellidos')?.touched"
+          >
+
+          @if (campoInvalido('apellidos')) {
+            <div class="invalid-feedback">
+              Los apellidos son obligatorios.
+            </div>
+          }
+        </div>
+
+        <!-- DNI -->
+        <div class="col-md-6 mb-3">
+          <label for="dni" class="form-label">DNI</label>
+          <input
+            type="text"
+            id="dni"
+            class="form-control"
+            formControlName="dni"
+            placeholder="12345678Z"
+            [class.is-invalid]="campoInvalido('dni')"
+            [class.is-valid]="formulario.get('dni')?.valid && formulario.get('dni')?.touched"
+          >
+
+          @if (campoInvalido('dni')) {
+            <div class="invalid-feedback">
+              Introduce un DNI válido.
+            </div>
+          }
+        </div>
+
+        <!-- Correo electrónico -->
+        <div class="col-md-6 mb-3">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            class="form-control"
+            formControlName="email"
+            [class.is-invalid]="campoInvalido('email')"
+            [class.is-valid]="formulario.get('email')?.valid && formulario.get('email')?.touched"
+          >
+
+          @if (campoInvalido('email')) {
+            <div class="invalid-feedback">
+              Introduce un correo electrónico válido.
+            </div>
+          }
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>
